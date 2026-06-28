@@ -1,0 +1,60 @@
+/* Variables and Design System tokens */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Fonts */
+  --font-display: 'Outfit', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+
+  /* Common Colors */
+  --color-accent: #d48c70; /* Terracotta */
+  --color-accent-hover: #c27b5e;
+  --color-star: #fbbf24;
+  --color-success: #10b981;
+  --color-info: #3b82f6;
+
+  /* Theme Dependent (Default: Light Mode) */
+  --color-bg: #f9faf7;
+  --color-panel-bg: rgba(255, 255, 255, 0.75);
+  --color-panel-border: rgba(27, 59, 43, 0.08);
+  --color-text-primary: #121614;
+  --color-text-secondary: #4a554f;
+  --color-text-muted: #718077;
+  --color-border: #e2e8f0;
+  
+  --color-brand-primary: #1b3b2b; /* Deep Forest Green */
+  --color-brand-light: #8da399; /* Sage */
+  --color-brand-glow: rgba(141, 163, 153, 0.2);
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.07), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
+  
+  --glass-blur: 16px;
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+}
+
+[data-theme="dark"] {
+  --color-bg: #0d100e;
+  --color-panel-bg: rgba(18, 22, 20, 0.75);
+  --color-panel-border: rgba(255, 255, 255, 0.06);
+  --color-text-primary: #f3f5f4;
+  --color-text-secondary: #9ca3af;
+  --color-text-muted: #6b7280;
+  --color-border: #1f2937;
+  
+  --color-brand-primary: #8da399; /* Sage Green as primary in dark mode */
+  --color-brand-light: #1b3b2b; /* Deep Forest as background/secondary */
+  --color-brand-glow: rgba(27, 59, 43, 0.4);
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.45), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+}

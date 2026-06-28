@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verdant Sprout | Local Plant & Botanicals Boutique</title>
+  <meta name="description" content="Shop fresh indoor plants, rare succulents, and premium botanical accessories from your favorite local plant store. Enjoy fast local delivery.">
+  
+  <!-- CSS Linkage -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/modular.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <a href="#" class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12c0 2.87 1.21 5.46 3.15 7.29L12 11l6.85 8.29C20.79 17.46 22 14.87 22 12c0-5.52-4.48-10-10-10zm.75 6.75c0-.41-.34-.75-.75-.75s-.75.34-.75.75v3.5c0 .41.34.75.75.75h3.5c.41 0 .75-.34.75-.75s-.34-.75-.75-.75h-2.75V8.75z"/>
+      </svg>
+      <span>Verdant Sprout</span>
+    </a>
+    
+    <div class="nav-actions">
+      <!-- Search Input -->
+      <div class="search-box">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input type="text" id="search-input" placeholder="Search plants..." aria-label="Search catalog">
+      </div>
+
+      <!-- Theme Switcher -->
+      <button id="theme-toggle" class="btn-icon theme-toggle" aria-label="Toggle theme">
+        <!-- SVG will be dynamically swapped in JS -->
+      </button>
+
+      <!-- Cart Trigger Button -->
+      <button id="cart-trigger" class="btn-icon cart-trigger" aria-label="Open cart">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span class="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Bring Nature<br>Into Your Home</h1>
+      <p>Hand-reared indoor plants, exotic succulents, and artisanal pottery sourced locally. We provide premium biological care guides with every plant, and offer 24h carbon-neutral delivery straight to your doorstep.</p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn btn-primary">Browse Collection</a>
+        <a href="#tracking-section" class="btn btn-secondary">Track Order</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="assets/images/plant-monstera.png" alt="Featured Monstera Plant">
+      <div class="hero-badge glass">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width: 24px; height: 24px; color: var(--color-accent);">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Same Day Delivery</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Catalog Section -->
+  <section id="shop" class="shop-section">
+    <div class="section-header">
+      <h2>Shop Our Collection</h2>
+      <div class="controls-wrapper">
+        <!-- Categories Filters -->
+        <div class="categories-filter">
+          <button class="filter-btn active" data-category="All">All Items</button>
+          <button class="filter-btn" data-category="Indoor">Indoor Plants</button>
+          <button class="filter-btn" data-category="Succulents">Succulents</button>
+          <button class="filter-btn" data-category="Pots & Care">Accessories</button>
+        </div>
+        
+        <!-- Sorting dropdown -->
+        <select id="sort-select" class="sort-select" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="name-az">Name: A-Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="product-grid">
+      <!-- Injected dynamically via app.js -->
+    </div>
+  </section>
+
+  <!-- Order Tracking Section -->
+  <section id="tracking-section" class="shop-section">
+    <div class="tracking-wrapper">
+      <div class="tracking-header">
+        <h3>Order Status Tracker</h3>
+        <div class="tracking-search">
+          <input type="text" id="tracking-input" placeholder="Enter Order ID (VS-xxxxxx)" aria-label="Order ID">
+          <button id="btn-track-order" class="btn btn-primary">Track</button>
+        </div>
+      </div>
+      
+      <p id="tracking-order-id" style="font-size: 0.95rem; margin-bottom: 20px; color: var(--color-text-secondary);">No order currently selected. Place an order to start tracking!</p>
+      
+      <!-- Visual timeline tracker -->
+      <div class="tracking-timeline">
+        <div id="tracking-progress-fill" class="tracking-progress-fill"></div>
+        
+        <div id="step-placed" class="timeline-step">
+          <div class="step-dot">1</div>
+          <span class="step-label">Placed</span>
+          <span class="step-time">--:--</span>
+        </div>
+        <div id="step-processing" class="timeline-step">
+          <div class="step-dot">2</div>
+          <span class="step-label">Processing</span>
+          <span class="step-time">--:--</span>
+        </div>
+        <div id="step-dispatched" class="timeline-step">
+          <div class="step-dot">3</div>
+          <span class="step-label">Dispatched</span>
+          <span class="step-time">--:--</span>
+        </div>
+        <div id="step-delivered" class="timeline-step">
+          <div class="step-dot">4</div>
+          <span class="step-label">Delivered</span>
+          <span class="step-time">--:--</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Verdant Sprout</h3>
+        <p>Your friendly neighborhood boutique plant shop. Cultivating happiness, one green leaf at a time.</p>
+        <div class="footer-socials">
+          <button class="btn-icon" aria-label="Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+          </button>
+          <button class="btn-icon" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </button>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#shop">Collection</a></li>
+          <li><a href="#tracking-section">Order Tracker</a></li>
+          <li><a href="#">Our Story</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#">Support Center</a></li>
+          <li><a href="#">Shipping Details</a></li>
+          <li><a href="#">Care Guides</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Store Info</h4>
+        <ul>
+          <li><p style="color: var(--color-text-secondary); margin-bottom: 5px;">📍 42 Leafy Lane, Green City</p></li>
+          <li><p style="color: var(--color-text-secondary); margin-bottom: 5px;">📞 (555) 321-4321</p></li>
+          <li><p style="color: var(--color-text-secondary);">✉️ info@verdantsprout.com</p></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Verdant Sprout. All rights reserved. Made for local green thumbs.</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       Shopping Cart Sidebar Drawer
+       ========================================================================== -->
+  <div id="cart-drawer-overlay" class="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button id="btn-close-cart" class="btn-icon" aria-label="Close cart">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width: 24px; height: 24px;">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Free Shipping Goal Tracker -->
+      <div class="shipping-progress-wrapper" style="padding: 15px 24px 0;">
+        <div class="shipping-progress-text" id="shipping-progress-text">
+          Add items to get free shipping!
+        </div>
+        <div class="shipping-progress-bar">
+          <div id="shipping-progress-fill" class="shipping-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Items List -->
+      <div id="cart-items" class="cart-items">
+        <!-- Injected via cart.js / app.js -->
+      </div>
+
+      <!-- Pricing Summary & Checkout -->
+      <div class="cart-footer">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotal-val">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Local Shipping</span>
+          <span id="shipping-val">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Tax (8%)</span>
+          <span id="tax-val">$0.00</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="total-val">$0.00</span>
+        </div>
+        <button id="btn-checkout" class="btn btn-accent btn-checkout">Place Local Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Product Detail / Quick View Modal
+       ========================================================================== -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-container">
+      <button id="btn-close-modal" class="btn-icon btn-close-modal" aria-label="Close modal">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width: 20px; height: 20px;">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      
+      <div class="modal-content-split">
+        <!-- Image Area -->
+        <div class="modal-media">
+          <img id="modal-img" src="" alt="">
+        </div>
+        
+        <!-- Info Area -->
+        <div class="modal-body">
+          <span id="modal-category" class="modal-category">Category</span>
+          <h2 id="modal-title" class="modal-title">Product Title</h2>
+          <div id="modal-price" class="modal-price">$0.00</div>
+          
+          <p id="modal-desc" class="modal-desc">Detailed descriptions of the plant go here. We describe how lovely it is and its air-purifying qualities.</p>
+          
+          <!-- Care Information -->
+          <div class="care-specs">
+            <div class="spec-item">
+              <div class="spec-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                </svg>
+              </div>
+              <span class="spec-label">Sunlight</span>
+              <span id="spec-light" class="spec-val">Bright</span>
+            </div>
+            
+            <div class="spec-item">
+              <div class="spec-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 9.172V5L8 4z" />
+                </svg>
+              </div>
+              <span class="spec-label">Water</span>
+              <span id="spec-water" class="spec-val">Weekly</span>
+            </div>
+            
+            <div class="spec-item">
+              <div class="spec-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                </svg>
+              </div>
+              <span class="spec-label">Skill Level</span>
+              <span id="spec-level" class="spec-val">Easy</span>
+            </div>
+          </div>
+          
+          <!-- Reviews Section -->
+          <div class="reviews-section">
+            <div class="reviews-header">
+              <h3>Customer Reviews</h3>
+            </div>
+            
+            <div class="rating-summary-box">
+              <div id="rating-big-number" class="rating-big-number">4.8</div>
+              <div class="rating-bars">
+                <div class="rating-bar-row">
+                  <span>5 ★</span>
+                  <div class="rating-bar-track">
+                    <div id="bar-5" class="rating-bar-fill"></div>
+                  </div>
+                </div>
+                <div class="rating-bar-row">
+                  <span>4 ★</span>
+                  <div class="rating-bar-track">
+                    <div id="bar-4" class="rating-bar-fill"></div>
+                  </div>
+                </div>
+                <div class="rating-bar-row">
+                  <span>3 ★</span>
+                  <div class="rating-bar-track">
+                    <div id="bar-3" class="rating-bar-fill"></div>
+                  </div>
+                </div>
+                <div class="rating-bar-row">
+                  <span>2 ★</span>
+                  <div class="rating-bar-track">
+                    <div id="bar-2" class="rating-bar-fill"></div>
+                  </div>
+                </div>
+                <div class="rating-bar-row">
+                  <span>1 ★</span>
+                  <div class="rating-bar-track">
+                    <div id="bar-1" class="rating-bar-fill"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div id="rating-review-count" style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 15px;">Based on 0 reviews</div>
+            
+            <!-- List of reviews -->
+            <div id="reviews-list" class="reviews-list">
+              <!-- Injected via app.js -->
+            </div>
+            
+            <!-- Add a Review Form -->
+            <form id="review-form" class="review-form">
+              <h4 class="review-form-title">Write a Review</h4>
+              <div class="form-group">
+                <label>Your Rating</label>
+                <div class="star-rating-select">
+                  <button type="button" class="star-select-btn active" data-rating="1">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  </button>
+                  <button type="button" class="star-select-btn active" data-rating="2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  </button>
+                  <button type="button" class="star-select-btn active" data-rating="3">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  </button>
+                  <button type="button" class="star-select-btn active" data-rating="4">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  </button>
+                  <button type="button" class="star-select-btn active" data-rating="5">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  </button>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="review-author">Name</label>
+                <input type="text" id="review-author" required placeholder="e.g. Jane Doe">
+              </div>
+              
+              <div class="form-group">
+                <label for="review-text">Review Comments</label>
+                <textarea id="review-text" rows="3" required placeholder="Tell others about your experience..."></textarea>
+              </div>
+              
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Review</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Customer Support Floating Chat Widget
+       ========================================================================== -->
+  <div id="support-widget" class="support-widget">
+    <button id="support-trigger" class="support-trigger" aria-label="Open support chat">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+      </svg>
+    </button>
+    
+    <div class="support-chat-box">
+      <div class="chat-header">
+        <div class="chat-status"></div>
+        <h4>Verdant Sprout Helper</h4>
+      </div>
+      
+      <!-- Message Stream -->
+      <div id="chat-messages" class="chat-messages">
+        <div class="chat-msg bot">
+          Hi! I am the Verdant Sprout helper. Need tips on plant delivery, care, or returns? Ask me anything!
+        </div>
+      </div>
+      
+      <!-- Input Area -->
+      <div class="chat-input-wrapper">
+        <input type="text" id="chat-input" placeholder="Type a message..." aria-label="Type message">
+        <button id="btn-send-chat" class="chat-send-btn" aria-label="Send message">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
